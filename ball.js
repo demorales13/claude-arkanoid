@@ -5,6 +5,8 @@ const Ball = {
   speed: 5.6,
 };
 
+const BALL_MAX_BOUNCE_ANGLE = Math.PI / 3; // 60°, ángulo máximo de salida en los bordes de la paleta
+
 function resetBall() {
   Ball.x = Paddle.x + Paddle.width / 2;
   Ball.y = Paddle.y - Ball.radius;
@@ -29,11 +31,33 @@ function updateBall() {
     Ball.dy = -Ball.dy;
   }
 
+  checkPaddleCollision();
+
   if ( Ball.y - Ball.radius > CANVAS_HEIGHT ) {
     GameState.lives -= 1;
     console.log( 'Vidas restantes:', GameState.lives ); // temporal, se sustituye por el HUD en el paso 8
     resetBall();
   }
+}
+
+function checkPaddleCollision() {
+  const hitsPaddle =
+    Ball.dy > 0 &&
+    Ball.y + Ball.radius >= Paddle.y &&
+    Ball.y + Ball.radius <= Paddle.y + Paddle.height &&
+    Ball.x + Ball.radius >= Paddle.x &&
+    Ball.x - Ball.radius <= Paddle.x + Paddle.width;
+
+  if ( !hitsPaddle ) return;
+
+  const paddleCenter = Paddle.x + Paddle.width / 2;
+  const relativeIntersect = ( Ball.x - paddleCenter ) / ( Paddle.width / 2 );
+  const clampedIntersect = Math.max( -1, Math.min( 1, relativeIntersect ) );
+  const bounceAngle = clampedIntersect * BALL_MAX_BOUNCE_ANGLE;
+
+  Ball.dx = Ball.speed * Math.sin( bounceAngle );
+  Ball.dy = -Ball.speed * Math.cos( bounceAngle );
+  Ball.y = Paddle.y - Ball.radius;
 }
 
 function drawBall( ctx ) {
