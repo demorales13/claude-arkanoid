@@ -7,6 +7,13 @@ const GameState = {
   lives: 3,
 };
 
+const RESTART_BUTTON = {
+  x: CANVAS_WIDTH / 2 - 90,
+  y: CANVAS_HEIGHT / 2 + 60,
+  width: 180,
+  height: 50,
+};
+
 function drawStartScreen( ctx ) {
   ctx.fillStyle = '#000';
   ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
@@ -42,16 +49,52 @@ function drawPauseOverlay( ctx ) {
   ctx.fillText( 'PAUSA', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 );
 }
 
+function drawRestartButton( ctx ) {
+  ctx.fillStyle = '#2a7';
+  ctx.fillRect( RESTART_BUTTON.x, RESTART_BUTTON.y, RESTART_BUTTON.width, RESTART_BUTTON.height );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText( 'Reiniciar', RESTART_BUTTON.x + RESTART_BUTTON.width / 2, RESTART_BUTTON.y + RESTART_BUTTON.height / 2 );
+  ctx.textBaseline = 'alphabetic';
+}
+
+function drawWinScreen( ctx ) {
+  ctx.fillStyle = '#000';
+  ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 48px sans-serif';
+  ctx.fillText( '¡VICTORIA!', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 60 );
+
+  ctx.font = '24px sans-serif';
+  ctx.fillText( `Puntuación final: ${ GameState.score }`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 10 );
+
+  drawRestartButton( ctx );
+}
+
 function update() {
   if ( GameState.screen === 'playing' ) {
     updatePaddle();
     updateBall();
+
+    if ( allBlocksDestroyed() ) {
+      GameState.screen = 'win';
+    }
   }
 }
 
 function draw( ctx ) {
   if ( GameState.screen === 'start' ) {
     drawStartScreen( ctx );
+    return;
+  }
+
+  if ( GameState.screen === 'win' ) {
+    drawWinScreen( ctx );
     return;
   }
 

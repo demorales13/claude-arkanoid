@@ -28,6 +28,10 @@ function createBlocks() {
   }
 }
 
+function allBlocksDestroyed() {
+  return Blocks.every( block => !block.alive );
+}
+
 function drawBlocks( ctx ) {
   for ( const block of Blocks ) {
     if ( !block.alive ) continue;
