@@ -111,18 +111,18 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] El juego carga en el navegador sin errores en la consola.
-- [ ] Se muestra una pantalla de inicio antes de que empiece la partida.
-- [ ] La paleta se mueve con las flechas (o A-D) sin salir de los límites del canvas.
-- [ ] La bola rebota correctamente en las paredes laterales y el techo.
-- [ ] El ángulo de rebote de la bola al golpear la paleta varía según el punto de impacto.
-- [ ] Al destruir un bloque, este desaparece y la puntuación aumenta en 10 puntos.
-- [ ] La puntuación y las vidas restantes se muestran en el HUD durante la partida y se actualizan en tiempo real.
-- [ ] Si la bola cae por debajo de la paleta, se resta una vida y la bola se reposiciona sobre la paleta.
-- [ ] Al llegar a 0 vidas, se muestra la pantalla de game over con la puntuación final y un botón "Reiniciar".
-- [ ] Al destruir todos los bloques, se muestra la pantalla de victoria con la puntuación final y un botón "Reiniciar".
-- [ ] Pulsar la tecla de pausa durante la partida congela el juego y muestra el overlay "PAUSA"; pulsarla de nuevo reanuda la partida.
-- [ ] Pulsar "Reiniciar" desde game over o victoria reinicia paleta, bola, bloques, vidas y puntuación, y comienza una partida jugable.
+- [X] El juego carga en el navegador sin errores en la consola.
+- [X] Se muestra una pantalla de inicio antes de que empiece la partida.
+- [X] La paleta se mueve con las flechas (o A-D) sin salir de los límites del canvas.
+- [X] La bola rebota correctamente en las paredes laterales y el techo.
+- [X] El ángulo de rebote de la bola al golpear la paleta varía según el punto de impacto.
+- [X] Al destruir un bloque, este desaparece y la puntuación aumenta en 10 puntos.
+- [X] La puntuación y las vidas restantes se muestran en el HUD durante la partida y se actualizan en tiempo real.
+- [X] Si la bola cae por debajo de la paleta, se resta una vida y la bola se reposiciona sobre la paleta.
+- [X] Al llegar a 0 vidas, se muestra la pantalla de game over con la puntuación final y un botón "Reiniciar".
+- [X] Al destruir todos los bloques, se muestra la pantalla de victoria con la puntuación final y un botón "Reiniciar".
+- [X] Pulsar la tecla de pausa durante la partida congela el juego y muestra el overlay "PAUSA"; pulsarla de nuevo reanuda la partida.
+- [X] Pulsar "Reiniciar" desde game over o victoria reinicia paleta, bola, bloques, vidas y puntuación, y comienza una partida jugable.
 
 ## Decisions
 
