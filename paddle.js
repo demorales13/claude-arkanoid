@@ -22,6 +22,11 @@ function handlePaddleKeyUp( e ) {
 document.addEventListener( 'keydown', handlePaddleKeyDown );
 document.addEventListener( 'keyup', handlePaddleKeyUp );
 
+function resetPaddle() {
+  Paddle.x = 340;
+  Paddle.y = 560;
+}
+
 function updatePaddle() {
   if ( paddleKeys.left ) Paddle.x -= Paddle.speed;
   if ( paddleKeys.right ) Paddle.x += Paddle.speed;

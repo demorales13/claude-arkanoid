@@ -91,6 +91,32 @@ function drawGameOverScreen( ctx ) {
   drawRestartButton( ctx );
 }
 
+function resetGame() {
+  GameState.score = 0;
+  GameState.lives = 3;
+  resetPaddle();
+  resetBall();
+  createBlocks();
+  GameState.screen = 'playing';
+}
+
+function isInsideRestartButton( x, y ) {
+  return x >= RESTART_BUTTON.x && x <= RESTART_BUTTON.x + RESTART_BUTTON.width &&
+    y >= RESTART_BUTTON.y && y <= RESTART_BUTTON.y + RESTART_BUTTON.height;
+}
+
+function handleCanvasClick( e ) {
+  if ( GameState.screen !== 'win' && GameState.screen !== 'gameover' ) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = ( e.clientX - rect.left ) * ( canvas.width / rect.width );
+  const y = ( e.clientY - rect.top ) * ( canvas.height / rect.height );
+
+  if ( isInsideRestartButton( x, y ) ) {
+    resetGame();
+  }
+}
+
 function update() {
   if ( GameState.screen === 'playing' ) {
     updatePaddle();
