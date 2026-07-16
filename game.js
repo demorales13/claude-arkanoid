@@ -76,10 +76,30 @@ function drawWinScreen( ctx ) {
   drawRestartButton( ctx );
 }
 
+function drawGameOverScreen( ctx ) {
+  ctx.fillStyle = '#000';
+  ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 48px sans-serif';
+  ctx.fillText( 'GAME OVER', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 60 );
+
+  ctx.font = '24px sans-serif';
+  ctx.fillText( `Puntuación final: ${ GameState.score }`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 10 );
+
+  drawRestartButton( ctx );
+}
+
 function update() {
   if ( GameState.screen === 'playing' ) {
     updatePaddle();
     updateBall();
+
+    if ( GameState.lives <= 0 ) {
+      GameState.screen = 'gameover';
+      return;
+    }
 
     if ( allBlocksDestroyed() ) {
       GameState.screen = 'win';
@@ -95,6 +115,11 @@ function draw( ctx ) {
 
   if ( GameState.screen === 'win' ) {
     drawWinScreen( ctx );
+    return;
+  }
+
+  if ( GameState.screen === 'gameover' ) {
+    drawGameOverScreen( ctx );
     return;
   }
 
