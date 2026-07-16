@@ -38,6 +38,7 @@ function draw( ctx ) {
   ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
 
   if ( GameState.screen === 'playing' ) {
+    drawBlocks( ctx );
     drawPaddle( ctx );
     drawBall( ctx );
   }
@@ -46,6 +47,7 @@ function draw( ctx ) {
 function handleKeyDown( e ) {
   if ( GameState.screen === 'start' ) {
     resetBall();
+    createBlocks();
     GameState.screen = 'playing';
   }
 }

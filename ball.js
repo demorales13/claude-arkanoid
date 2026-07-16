@@ -31,12 +31,45 @@ function updateBall() {
     Ball.dy = -Ball.dy;
   }
 
+  checkBlockCollision();
   checkPaddleCollision();
 
   if ( Ball.y - Ball.radius > CANVAS_HEIGHT ) {
     GameState.lives -= 1;
     console.log( 'Vidas restantes:', GameState.lives ); // temporal, se sustituye por el HUD en el paso 8
     resetBall();
+  }
+}
+
+function checkBlockCollision() {
+  for ( const block of Blocks ) {
+    if ( !block.alive ) continue;
+
+    const closestX = Math.max( block.x, Math.min( Ball.x, block.x + BLOCK_WIDTH ) );
+    const closestY = Math.max( block.y, Math.min( Ball.y, block.y + BLOCK_HEIGHT ) );
+    const dx = Ball.x - closestX;
+    const dy = Ball.y - closestY;
+
+    if ( dx * dx + dy * dy > Ball.radius * Ball.radius ) continue;
+
+    block.alive = false;
+    GameState.score += BLOCK_POINTS;
+
+    const overlapLeft = ( Ball.x + Ball.radius ) - block.x;
+    const overlapRight = ( block.x + BLOCK_WIDTH ) - ( Ball.x - Ball.radius );
+    const overlapTop = ( Ball.y + Ball.radius ) - block.y;
+    const overlapBottom = ( block.y + BLOCK_HEIGHT ) - ( Ball.y - Ball.radius );
+
+    const minOverlapX = Math.min( overlapLeft, overlapRight );
+    const minOverlapY = Math.min( overlapTop, overlapBottom );
+
+    if ( minOverlapX < minOverlapY ) {
+      Ball.dx = -Ball.dx;
+    } else {
+      Ball.dy = -Ball.dy;
+    }
+
+    break;
   }
 }
 
