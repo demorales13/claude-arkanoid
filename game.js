@@ -21,6 +21,17 @@ function drawStartScreen( ctx ) {
   ctx.fillText( 'Pulsa una tecla para empezar', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 30 );
 }
 
+function drawHUD( ctx ) {
+  ctx.fillStyle = '#fff';
+  ctx.font = '18px sans-serif';
+
+  ctx.textAlign = 'left';
+  ctx.fillText( `Puntuación: ${ GameState.score }`, 16, 30 );
+
+  ctx.textAlign = 'right';
+  ctx.fillText( `Vidas: ${ GameState.lives }`, CANVAS_WIDTH - 16, 30 );
+}
+
 function update() {
   if ( GameState.screen === 'playing' ) {
     updatePaddle();
@@ -41,6 +52,7 @@ function draw( ctx ) {
     drawBlocks( ctx );
     drawPaddle( ctx );
     drawBall( ctx );
+    drawHUD( ctx );
   }
 }
 

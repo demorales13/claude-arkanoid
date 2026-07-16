@@ -36,7 +36,6 @@ function updateBall() {
 
   if ( Ball.y - Ball.radius > CANVAS_HEIGHT ) {
     GameState.lives -= 1;
-    console.log( 'Vidas restantes:', GameState.lives ); // temporal, se sustituye por el HUD en el paso 8
     resetBall();
   }
 }
