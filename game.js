@@ -32,6 +32,16 @@ function drawHUD( ctx ) {
   ctx.fillText( `Vidas: ${ GameState.lives }`, CANVAS_WIDTH - 16, 30 );
 }
 
+function drawPauseOverlay( ctx ) {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+  ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 48px sans-serif';
+  ctx.fillText( 'PAUSA', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 );
+}
+
 function update() {
   if ( GameState.screen === 'playing' ) {
     updatePaddle();
@@ -48,11 +58,15 @@ function draw( ctx ) {
   ctx.fillStyle = '#000';
   ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
 
-  if ( GameState.screen === 'playing' ) {
+  if ( GameState.screen === 'playing' || GameState.screen === 'paused' ) {
     drawBlocks( ctx );
     drawPaddle( ctx );
     drawBall( ctx );
     drawHUD( ctx );
+  }
+
+  if ( GameState.screen === 'paused' ) {
+    drawPauseOverlay( ctx );
   }
 }
 
@@ -61,6 +75,15 @@ function handleKeyDown( e ) {
     resetBall();
     createBlocks();
     GameState.screen = 'playing';
+    return;
+  }
+
+  if ( e.key === 'p' || e.key === 'P' ) {
+    if ( GameState.screen === 'playing' ) {
+      GameState.screen = 'paused';
+    } else if ( GameState.screen === 'paused' ) {
+      GameState.screen = 'playing';
+    }
   }
 }
 
