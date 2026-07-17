@@ -7,6 +7,8 @@ const GameState = {
   lives: 3,
 };
 
+let pauseStartTime = null;
+
 const RESTART_BUTTON = {
   x: CANVAS_WIDTH / 2 - 90,
   y: CANVAS_HEIGHT / 2 + 60,
@@ -117,23 +119,24 @@ function handleCanvasClick( e ) {
   }
 }
 
-function update() {
+function update( timestamp ) {
   if ( GameState.screen === 'playing' ) {
     updatePaddle();
-    updateBall();
+    updateBall( timestamp );
+    updateExplosions( timestamp );
 
     if ( GameState.lives <= 0 ) {
       GameState.screen = 'gameover';
       return;
     }
 
-    if ( allBlocksDestroyed() ) {
+    if ( allBlocksDestroyed() && Explosions.length === 0 ) {
       GameState.screen = 'win';
     }
   }
 }
 
-function draw( ctx ) {
+function draw( ctx, timestamp ) {
   if ( GameState.screen === 'start' ) {
     drawStartScreen( ctx );
     return;
@@ -154,6 +157,7 @@ function draw( ctx ) {
 
   if ( GameState.screen === 'playing' || GameState.screen === 'paused' ) {
     drawBlocks( ctx );
+    drawExplosions( ctx, timestamp );
     drawPaddle( ctx );
     drawBall( ctx );
     drawHUD( ctx );
@@ -175,8 +179,11 @@ function handleKeyDown( e ) {
   if ( e.key === 'p' || e.key === 'P' ) {
     if ( GameState.screen === 'playing' ) {
       GameState.screen = 'paused';
+      pauseStartTime = performance.now();
     } else if ( GameState.screen === 'paused' ) {
       GameState.screen = 'playing';
+      shiftExplosions( performance.now() - pauseStartTime );
+      pauseStartTime = null;
     }
   }
 }
