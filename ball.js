@@ -10,6 +10,9 @@ const BALL_MAX_BOUNCE_ANGLE = Math.PI / 3; // 60°, ángulo máximo de salida en
 const BOUNCE_SOUND_SRC = 'assets/sounds/ball-bounce.mp3';
 const SOUND_VOLUME = 0.5;
 
+// Precarga el archivo en la caché del navegador para evitar latencia en la primera reproducción; el playback en sí sigue usando new Audio() por evento.
+new Audio( BOUNCE_SOUND_SRC );
+
 function playBounceSound() {
   if ( GameState.muted ) return;
   const audio = new Audio( BOUNCE_SOUND_SRC );

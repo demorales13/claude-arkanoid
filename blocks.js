@@ -10,6 +10,9 @@ const ROW_COLORS = [ 'red', 'yellow', 'cyan', 'magenta', 'hotpink', 'green' ];
 
 const BREAK_SOUND_SRC = 'assets/sounds/break-sound.mp3';
 
+// Precarga el archivo en la caché del navegador para evitar latencia en la primera reproducción; el playback en sí sigue usando new Audio() por evento.
+new Audio( BREAK_SOUND_SRC );
+
 let Blocks = [];
 let Explosions = [];
 
