@@ -5,6 +5,7 @@ const GameState = {
   screen: 'start',   // 'start' | 'playing' | 'paused' | 'gameover' | 'win'
   score: 0,
   lives: 3,
+  muted: false,
 };
 
 let pauseStartTime = null;
@@ -39,6 +40,9 @@ function drawHUD( ctx ) {
 
   ctx.textAlign = 'right';
   ctx.fillText( `Vidas: ${ GameState.lives }`, CANVAS_WIDTH - 16, 30 );
+
+  ctx.font = '14px sans-serif';
+  ctx.fillText( `Sonido: ${ GameState.muted ? 'OFF' : 'ON' }`, CANVAS_WIDTH - 16, 50 );
 }
 
 function drawPauseOverlay( ctx ) {
@@ -169,6 +173,11 @@ function draw( ctx, timestamp ) {
 }
 
 function handleKeyDown( e ) {
+  if ( e.key === 's' || e.key === 'S' ) {
+    GameState.muted = !GameState.muted;
+    return;
+  }
+
   if ( GameState.screen === 'start' ) {
     resetBall();
     createBlocks();

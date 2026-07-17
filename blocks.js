@@ -8,8 +8,17 @@ const BLOCK_POINTS = 10;
 
 const ROW_COLORS = [ 'red', 'yellow', 'cyan', 'magenta', 'hotpink', 'green' ];
 
+const BREAK_SOUND_SRC = 'assets/sounds/break-sound.mp3';
+
 let Blocks = [];
 let Explosions = [];
+
+function playBreakSound() {
+  if ( GameState.muted ) return;
+  const audio = new Audio( BREAK_SOUND_SRC );
+  audio.volume = SOUND_VOLUME;
+  audio.play().catch( () => {} );
+}
 
 function createBlocks() {
   const gridWidth = BLOCK_COLS * BLOCK_WIDTH + ( BLOCK_COLS - 1 ) * BLOCK_GAP;

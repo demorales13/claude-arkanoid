@@ -1,6 +1,6 @@
 # SPEC 03 — Sonido de rebote y rotura de bloques
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 01 — MVP Arkanoid jugable, SPEC 02 — Animación de destrucción de bloques
 > **Date:** 2026-07-17
 > **Objective:** Añadir efecto de sonido de rebote (paredes/paleta) y efecto de sonido de rotura de bloque, con una tecla de silenciar/activar (S), reutilizando los archivos de audio ya existentes en `assets/sounds/`.
