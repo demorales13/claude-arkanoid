@@ -1,6 +1,6 @@
 # SPEC 03 — Sonido de rebote y rotura de bloques
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 01 — MVP Arkanoid jugable, SPEC 02 — Animación de destrucción de bloques
 > **Date:** 2026-07-17
 > **Objective:** Añadir efecto de sonido de rebote (paredes/paleta) y efecto de sonido de rotura de bloque, con una tecla de silenciar/activar (S), reutilizando los archivos de audio ya existentes en `assets/sounds/`.
@@ -72,15 +72,15 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] Al rebotar la bola contra una pared lateral, el techo o la paleta, se reproduce `ball-bounce.mp3`.
-- [ ] Al destruir un bloque, se reproduce `break-sound.mp3` y **no** se reproduce `ball-bounce.mp3` en ese mismo impacto.
-- [ ] Ambos efectos usan volumen fijo 0.5.
-- [ ] Romper varios bloques en rápida sucesión (o encadenar rebotes rápidos) reproduce los sonidos solapados, sin cortar al anterior.
-- [ ] Pulsar `S` silencia todos los efectos de sonido nuevos (rebote y rotura) hasta volver a pulsar `S`.
-- [ ] La tecla `S` funciona en cualquier pantalla (`start`, `playing`, `paused`, `win`, `gameover`).
-- [ ] El HUD muestra el estado del sonido ("Sonido: ON"/"Sonido: OFF") durante `'playing'` y `'paused'`, actualizado en tiempo real al pulsar `S`.
-- [ ] La física de la bola, el score y las explosiones existentes (SPEC 01, SPEC 02) no cambian de comportamiento.
-- [ ] El juego sigue cargando sin errores en la consola.
+- [X] Al rebotar la bola contra una pared lateral, el techo o la paleta, se reproduce `ball-bounce.mp3`.
+- [X] Al destruir un bloque, se reproduce `break-sound.mp3` y **no** se reproduce `ball-bounce.mp3` en ese mismo impacto.
+- [X] Ambos efectos usan volumen fijo 0.5.
+- [X] Romper varios bloques en rápida sucesión (o encadenar rebotes rápidos) reproduce los sonidos solapados, sin cortar al anterior.
+- [X] Pulsar `S` silencia todos los efectos de sonido nuevos (rebote y rotura) hasta volver a pulsar `S`.
+- [X] La tecla `S` funciona en cualquier pantalla (`start`, `playing`, `paused`, `win`, `gameover`).
+- [X] El HUD muestra el estado del sonido ("Sonido: ON"/"Sonido: OFF") durante `'playing'` y `'paused'`, actualizado en tiempo real al pulsar `S`.
+- [X] La física de la bola, el score y las explosiones existentes (SPEC 01, SPEC 02) no cambian de comportamiento.
+- [X] El juego sigue cargando sin errores en la consola.
 
 ## Decisions
 

@@ -7,6 +7,19 @@ const Ball = {
 
 const BALL_MAX_BOUNCE_ANGLE = Math.PI / 3; // 60°, ángulo máximo de salida en los bordes de la paleta
 
+const BOUNCE_SOUND_SRC = 'assets/sounds/ball-bounce.mp3';
+const SOUND_VOLUME = 0.5;
+
+// Precarga el archivo en la caché del navegador para evitar latencia en la primera reproducción; el playback en sí sigue usando new Audio() por evento.
+new Audio( BOUNCE_SOUND_SRC );
+
+function playBounceSound() {
+  if ( GameState.muted ) return;
+  const audio = new Audio( BOUNCE_SOUND_SRC );
+  audio.volume = SOUND_VOLUME;
+  audio.play().catch( () => {} );
+}
+
 function resetBall() {
   Ball.x = Paddle.x + Paddle.width / 2;
   Ball.y = Paddle.y - Ball.radius;
@@ -21,14 +34,17 @@ function updateBall( now ) {
   if ( Ball.x - Ball.radius <= 0 ) {
     Ball.x = Ball.radius;
     Ball.dx = -Ball.dx;
+    playBounceSound();
   } else if ( Ball.x + Ball.radius >= CANVAS_WIDTH ) {
     Ball.x = CANVAS_WIDTH - Ball.radius;
     Ball.dx = -Ball.dx;
+    playBounceSound();
   }
 
   if ( Ball.y - Ball.radius <= 0 ) {
     Ball.y = Ball.radius;
     Ball.dy = -Ball.dy;
+    playBounceSound();
   }
 
   checkBlockCollision( now );
@@ -54,6 +70,7 @@ function checkBlockCollision( now ) {
     block.alive = false;
     GameState.score += BLOCK_POINTS;
     spawnExplosion( block, now );
+    playBreakSound();
 
     const overlapLeft = ( Ball.x + Ball.radius ) - block.x;
     const overlapRight = ( block.x + BLOCK_WIDTH ) - ( Ball.x - Ball.radius );
@@ -91,6 +108,8 @@ function checkPaddleCollision() {
   Ball.dx = Ball.speed * Math.sin( bounceAngle );
   Ball.dy = -Ball.speed * Math.cos( bounceAngle );
   Ball.y = Paddle.y - Ball.radius;
+
+  playBounceSound();
 }
 
 function drawBall( ctx ) {

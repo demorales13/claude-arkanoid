@@ -8,8 +8,20 @@ const BLOCK_POINTS = 10;
 
 const ROW_COLORS = [ 'red', 'yellow', 'cyan', 'magenta', 'hotpink', 'green' ];
 
+const BREAK_SOUND_SRC = 'assets/sounds/break-sound.mp3';
+
+// Precarga el archivo en la caché del navegador para evitar latencia en la primera reproducción; el playback en sí sigue usando new Audio() por evento.
+new Audio( BREAK_SOUND_SRC );
+
 let Blocks = [];
 let Explosions = [];
+
+function playBreakSound() {
+  if ( GameState.muted ) return;
+  const audio = new Audio( BREAK_SOUND_SRC );
+  audio.volume = SOUND_VOLUME;
+  audio.play().catch( () => {} );
+}
 
 function createBlocks() {
   const gridWidth = BLOCK_COLS * BLOCK_WIDTH + ( BLOCK_COLS - 1 ) * BLOCK_GAP;
