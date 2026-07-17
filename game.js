@@ -2,10 +2,11 @@ const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
 
 const GameState = {
-  screen: 'start',   // 'start' | 'playing' | 'paused' | 'gameover' | 'win'
+  screen: 'start',   // 'start' | 'playing' | 'paused' | 'levelup' | 'gameover' | 'win'
   score: 0,
   lives: 3,
   muted: false,
+  level: 1,
 };
 
 let pauseStartTime = null;
@@ -41,7 +42,11 @@ function drawHUD( ctx ) {
   ctx.textAlign = 'right';
   ctx.fillText( `Vidas: ${ GameState.lives }`, CANVAS_WIDTH - 16, 30 );
 
+  ctx.textAlign = 'center';
+  ctx.fillText( `Nivel: ${ GameState.level }`, CANVAS_WIDTH / 2, 30 );
+
   ctx.font = '14px sans-serif';
+  ctx.textAlign = 'right';
   ctx.fillText( `Sonido: ${ GameState.muted ? 'OFF' : 'ON' }`, CANVAS_WIDTH - 16, 50 );
 }
 
@@ -82,6 +87,19 @@ function drawWinScreen( ctx ) {
   drawRestartButton( ctx );
 }
 
+function drawLevelUpScreen( ctx ) {
+  ctx.fillStyle = '#000';
+  ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 48px sans-serif';
+  ctx.fillText( `¡Nivel ${ GameState.level } superado!`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 20 );
+
+  ctx.font = '20px sans-serif';
+  ctx.fillText( 'Pulsa una tecla para continuar', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 30 );
+}
+
 function drawGameOverScreen( ctx ) {
   ctx.fillStyle = '#000';
   ctx.fillRect( 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT );
@@ -100,9 +118,11 @@ function drawGameOverScreen( ctx ) {
 function resetGame() {
   GameState.score = 0;
   GameState.lives = 3;
+  GameState.level = 1;
   resetPaddle();
+  setBallSpeedForLevel( GameState.level );
   resetBall();
-  createBlocks();
+  createBlocks( GameState.level );
   GameState.screen = 'playing';
 }
 
@@ -135,7 +155,7 @@ function update( timestamp ) {
     }
 
     if ( allBlocksDestroyed() && Explosions.length === 0 ) {
-      GameState.screen = 'win';
+      GameState.screen = isLastLevel( GameState.level ) ? 'win' : 'levelup';
     }
   }
 }
@@ -148,6 +168,11 @@ function draw( ctx, timestamp ) {
 
   if ( GameState.screen === 'win' ) {
     drawWinScreen( ctx );
+    return;
+  }
+
+  if ( GameState.screen === 'levelup' ) {
+    drawLevelUpScreen( ctx );
     return;
   }
 
@@ -179,9 +204,15 @@ function handleKeyDown( e ) {
   }
 
   if ( GameState.screen === 'start' ) {
+    setBallSpeedForLevel( GameState.level );
     resetBall();
-    createBlocks();
+    createBlocks( GameState.level );
     GameState.screen = 'playing';
+    return;
+  }
+
+  if ( GameState.screen === 'levelup' ) {
+    goToNextLevel();
     return;
   }
 
