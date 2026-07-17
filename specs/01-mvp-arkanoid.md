@@ -1,6 +1,6 @@
 # SPEC 01 — MVP Arkanoid jugable
 
-> **Status:** aprobado
+> **Status:** Implemented
 > **Depends on:** —
 > **Date:** 2026-07-16
 > **Objective:** Construir un juego de Arkanoid de un solo nivel, jugable de principio a fin con teclado, vidas, puntuación, pausa y pantallas de inicio/victoria/derrota, sin dependencias externas.

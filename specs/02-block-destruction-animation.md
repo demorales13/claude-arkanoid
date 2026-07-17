@@ -1,6 +1,6 @@
 # SPEC 02 — Animación de destrucción de bloques
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** SPEC 01 — MVP Arkanoid jugable
 > **Date:** 2026-07-17
 > **Objective:** Añadir una animación de explosión cosmética de 4 frames (~150ms) al destruir cada bloque, reutilizando `EXPLOSION_FRAMES` del spritesheet, sin alterar la física, la puntuación ni las condiciones de victoria/derrota ya existentes.

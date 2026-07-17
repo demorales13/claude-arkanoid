@@ -1,6 +1,6 @@
 # SPEC 04 — Niveles múltiples
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01 — MVP Arkanoid jugable, SPEC 02 — Animación de destrucción de bloques
 > **Date:** 2026-07-17
 > **Objective:** Añadir 3 niveles fijos con distintos patrones de huecos en la cuadrícula de bloques, mostrar el nivel actual en el HUD y una pantalla de transición "Nivel X superado" entre niveles, conservando puntuación y vidas hasta un game over (que siempre reinicia desde el nivel 1).
@@ -133,15 +133,15 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] El juego tiene 3 niveles fijos, cada uno con un patrón de huecos distinto en la cuadrícula de bloques (nivel 1 sin huecos, nivel 2 en diamante, nivel 3 en tablero de ajedrez), usando siempre los mismos colores por fila.
-- [ ] El HUD muestra "Nivel: X" durante `'playing'`/`'paused'`, actualizado al cambiar de nivel.
-- [ ] La velocidad de la bola aumenta un 5% en cada nivel respecto al anterior (nivel 2 = base × 1.05, nivel 3 = base × 1.05²); en el nivel 1 la velocidad es idéntica a la del MVP actual.
-- [ ] Al destruir todos los bloques de un nivel que no es el último, se muestra la pantalla "Nivel X superado" (no la de victoria) solo después de que termine la última animación de explosión.
-- [ ] Pulsar cualquier tecla desde "Nivel X superado" genera el siguiente nivel, reposiciona paleta y bola, aplica la nueva velocidad de bola, y conserva la puntuación y las vidas actuales.
-- [ ] Al destruir todos los bloques del nivel 3 (el último), se muestra la pantalla de victoria final existente (SPEC 01), no la de "Nivel X superado".
-- [ ] Al llegar a 0 vidas, o al pulsar "Reiniciar" desde game over o victoria, la partida siguiente arranca siempre en el nivel 1, con velocidad base y la cuadrícula completa, y puntuación/vidas reiniciadas.
-- [ ] La física de la bola, el sistema de puntuación (10 puntos fijos por bloque) y las animaciones de explosión (SPEC 02) siguen funcionando igual, salvo por el aumento de velocidad entre niveles.
-- [ ] El juego sigue cargando sin errores en la consola durante toda la progresión de los 3 niveles.
+- [X] El juego tiene 3 niveles fijos, cada uno con un patrón de huecos distinto en la cuadrícula de bloques (nivel 1 sin huecos, nivel 2 en diamante, nivel 3 en tablero de ajedrez), usando siempre los mismos colores por fila.
+- [X] El HUD muestra "Nivel: X" durante `'playing'`/`'paused'`, actualizado al cambiar de nivel.
+- [X] La velocidad de la bola aumenta un 5% en cada nivel respecto al anterior (nivel 2 = base × 1.05, nivel 3 = base × 1.05²); en el nivel 1 la velocidad es idéntica a la del MVP actual.
+- [X] Al destruir todos los bloques de un nivel que no es el último, se muestra la pantalla "Nivel X superado" (no la de victoria) solo después de que termine la última animación de explosión.
+- [X] Pulsar cualquier tecla desde "Nivel X superado" genera el siguiente nivel, reposiciona paleta y bola, aplica la nueva velocidad de bola, y conserva la puntuación y las vidas actuales.
+- [X] Al destruir todos los bloques del nivel 3 (el último), se muestra la pantalla de victoria final existente (SPEC 01), no la de "Nivel X superado".
+- [x] Al llegar a 0 vidas, o al pulsar "Reiniciar" desde game over o victoria, la partida siguiente arranca siempre en el nivel 1, con velocidad base y la cuadrícula completa, y puntuación/vidas reiniciadas.
+- [X] La física de la bola, el sistema de puntuación (10 puntos fijos por bloque) y las animaciones de explosión (SPEC 02) siguen funcionando igual, salvo por el aumento de velocidad entre niveles.
+- [X] El juego sigue cargando sin errores en la consola durante toda la progresión de los 3 niveles.
 
 ## Decisions
 
