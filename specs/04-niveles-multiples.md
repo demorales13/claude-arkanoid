@@ -1,6 +1,6 @@
 # SPEC 04 — Niveles múltiples
 
-> **Status:** Draft
+> **Status:** Approved
 > **Depends on:** SPEC 01 — MVP Arkanoid jugable, SPEC 02 — Animación de destrucción de bloques
 > **Date:** 2026-07-17
 > **Objective:** Añadir 3 niveles fijos con distintos patrones de huecos en la cuadrícula de bloques, mostrar el nivel actual en el HUD y una pantalla de transición "Nivel X superado" entre niveles, conservando puntuación y vidas hasta un game over (que siempre reinicia desde el nivel 1).

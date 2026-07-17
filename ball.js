@@ -5,6 +5,9 @@ const Ball = {
   speed: 5.6,
 };
 
+const BASE_BALL_SPEED = 5.6;           // velocidad del nivel 1 (igual que hoy)
+const SPEED_INCREASE_PER_LEVEL = 0.05; // +5% de velocidad por cada nivel
+
 const BALL_MAX_BOUNCE_ANGLE = Math.PI / 3; // 60°, ángulo máximo de salida en los bordes de la paleta
 
 const BOUNCE_SOUND_SRC = 'assets/sounds/ball-bounce.mp3';
@@ -20,11 +23,15 @@ function playBounceSound() {
   audio.play().catch( () => {} );
 }
 
+function setBallSpeedForLevel( level ) {
+  Ball.speed = BASE_BALL_SPEED * Math.pow( 1 + SPEED_INCREASE_PER_LEVEL, level - 1 );
+}
+
 function resetBall() {
   Ball.x = Paddle.x + Paddle.width / 2;
   Ball.y = Paddle.y - Ball.radius;
-  Ball.dx = 4;
-  Ball.dy = -4;
+  Ball.dx = Ball.speed * Math.SQRT1_2;
+  Ball.dy = -Ball.speed * Math.SQRT1_2;
 }
 
 function updateBall( now ) {

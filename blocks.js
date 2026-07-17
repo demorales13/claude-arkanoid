@@ -23,13 +23,16 @@ function playBreakSound() {
   audio.play().catch( () => {} );
 }
 
-function createBlocks() {
+function createBlocks( level ) {
   const gridWidth = BLOCK_COLS * BLOCK_WIDTH + ( BLOCK_COLS - 1 ) * BLOCK_GAP;
   const leftOffset = ( CANVAS_WIDTH - gridWidth ) / 2;
+  const layout = LEVELS[ level - 1 ];
 
   Blocks = [];
   for ( let row = 0; row < BLOCK_ROWS; row++ ) {
     for ( let col = 0; col < BLOCK_COLS; col++ ) {
+      if ( layout[ row ][ col ] !== 'X' ) continue;
+
       Blocks.push( {
         row, col,
         color: ROW_COLORS[ row ],
