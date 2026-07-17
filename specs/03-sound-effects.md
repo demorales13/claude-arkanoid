@@ -76,11 +76,11 @@ Convenciones:
 - [X] Al destruir un bloque, se reproduce `break-sound.mp3` y **no** se reproduce `ball-bounce.mp3` en ese mismo impacto.
 - [X] Ambos efectos usan volumen fijo 0.5.
 - [X] Romper varios bloques en rápida sucesión (o encadenar rebotes rápidos) reproduce los sonidos solapados, sin cortar al anterior.
-- [ ] Pulsar `S` silencia todos los efectos de sonido nuevos (rebote y rotura) hasta volver a pulsar `S`.
-- [ ] La tecla `S` funciona en cualquier pantalla (`start`, `playing`, `paused`, `win`, `gameover`).
-- [ ] El HUD muestra el estado del sonido ("Sonido: ON"/"Sonido: OFF") durante `'playing'` y `'paused'`, actualizado en tiempo real al pulsar `S`.
-- [ ] La física de la bola, el score y las explosiones existentes (SPEC 01, SPEC 02) no cambian de comportamiento.
-- [ ] El juego sigue cargando sin errores en la consola.
+- [X] Pulsar `S` silencia todos los efectos de sonido nuevos (rebote y rotura) hasta volver a pulsar `S`.
+- [X] La tecla `S` funciona en cualquier pantalla (`start`, `playing`, `paused`, `win`, `gameover`).
+- [X] El HUD muestra el estado del sonido ("Sonido: ON"/"Sonido: OFF") durante `'playing'` y `'paused'`, actualizado en tiempo real al pulsar `S`.
+- [X] La física de la bola, el score y las explosiones existentes (SPEC 01, SPEC 02) no cambian de comportamiento.
+- [X] El juego sigue cargando sin errores en la consola.
 
 ## Decisions
 
