@@ -3,9 +3,9 @@ const ctx = canvas.getContext( '2d' );
 
 canvas.addEventListener( 'click', handleCanvasClick );
 
-function loop() {
-  update();
-  draw( ctx );
+function loop( timestamp ) {
+  update( timestamp );
+  draw( ctx, timestamp );
   requestAnimationFrame( loop );
 }
 

@@ -9,6 +9,7 @@ const BLOCK_POINTS = 10;
 const ROW_COLORS = [ 'red', 'yellow', 'cyan', 'magenta', 'hotpink', 'green' ];
 
 let Blocks = [];
+let Explosions = [];
 
 function createBlocks() {
   const gridWidth = BLOCK_COLS * BLOCK_WIDTH + ( BLOCK_COLS - 1 ) * BLOCK_GAP;
@@ -26,6 +27,19 @@ function createBlocks() {
       } );
     }
   }
+
+  Explosions = [];
+}
+
+function spawnExplosion( block, now ) {
+  Explosions.push( {
+    x: block.x,
+    y: block.y,
+    width: BLOCK_WIDTH,
+    height: BLOCK_HEIGHT,
+    color: block.color,
+    startTime: now,
+  } );
 }
 
 function allBlocksDestroyed() {
@@ -36,5 +50,24 @@ function drawBlocks( ctx ) {
   for ( const block of Blocks ) {
     if ( !block.alive ) continue;
     drawSprite( ctx, `block_${ block.color }`, block.x, block.y, BLOCK_WIDTH, BLOCK_HEIGHT );
+  }
+}
+
+function shiftExplosions( delta ) {
+  for ( const explosion of Explosions ) {
+    explosion.startTime += delta;
+  }
+}
+
+function updateExplosions( now ) {
+  Explosions = Explosions.filter( explosion => now - explosion.startTime < EXPLOSION_DURATION );
+}
+
+function drawExplosions( ctx, now ) {
+  for ( const explosion of Explosions ) {
+    const elapsed = now - explosion.startTime;
+    const frameIndex = Math.min( 3, Math.max( 0, Math.floor( elapsed / ( EXPLOSION_DURATION / 4 ) ) ) );
+    const frame = EXPLOSION_FRAMES[ explosion.color ][ frameIndex ];
+    drawFrame( ctx, frame, explosion.x, explosion.y, explosion.width, explosion.height );
   }
 }

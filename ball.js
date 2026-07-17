@@ -14,7 +14,7 @@ function resetBall() {
   Ball.dy = -4;
 }
 
-function updateBall() {
+function updateBall( now ) {
   Ball.x += Ball.dx;
   Ball.y += Ball.dy;
 
@@ -31,7 +31,7 @@ function updateBall() {
     Ball.dy = -Ball.dy;
   }
 
-  checkBlockCollision();
+  checkBlockCollision( now );
   checkPaddleCollision();
 
   if ( Ball.y - Ball.radius > CANVAS_HEIGHT ) {
@@ -40,7 +40,7 @@ function updateBall() {
   }
 }
 
-function checkBlockCollision() {
+function checkBlockCollision( now ) {
   for ( const block of Blocks ) {
     if ( !block.alive ) continue;
 
@@ -53,6 +53,7 @@ function checkBlockCollision() {
 
     block.alive = false;
     GameState.score += BLOCK_POINTS;
+    spawnExplosion( block, now );
 
     const overlapLeft = ( Ball.x + Ball.radius ) - block.x;
     const overlapRight = ( block.x + BLOCK_WIDTH ) - ( Ball.x - Ball.radius );
